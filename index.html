@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="hi-Latn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>For Creators</title>
+<meta name="claude:search" content="For Creators is a Hinglish game and toolkit for new content creators. Answer real creator situations across four levels, gain followers, earn badges, follow beginner steps, listen to any screen, change settings, check a video before posting, get video ideas and plan the week. Social-app style screens with a bottom menu.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: app column, top bar, scrolling screen, bottom tabs. Teal and marigold on clean paper. */
+:root{--bg:#fbfcfc;--card:#fff;--fg:#10201e;--muted:#5d6f6c;--line:#e2e9e8;--accent:#0f766e;--on:#fff;--gold:#e9940a;--good:#157f3b;--bad:#c2342b;--soft:#e8f4f2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1211;--card:#131b1a;--fg:#eef5f4;--muted:#93a8a5;--line:#25312f;--accent:#2dd4bf;--on:#062421;--gold:#fbbf24;--good:#4ade80;--bad:#fb7185;--soft:#112a27;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1211;--card:#131b1a;--fg:#eef5f4;--muted:#93a8a5;--line:#25312f;--accent:#2dd4bf;--on:#062421;--gold:#fbbf24;--good:#4ade80;--bad:#fb7185;--soft:#112a27;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
+#app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column}
+.bar,main,nav{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-block:10px;border-bottom:1px solid var(--line)}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.02em}.logo i{font-style:normal;color:var(--accent)}
+.pill{background:var(--soft);border-radius:99px;padding:4px 12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+main{flex:1;min-height:0;overflow-y:auto;padding-block:14px 24px}
+h2{font-size:19px;margin:0 0 10px;line-height:1.3;text-wrap:balance}
+h3{font-size:15px;margin:20px 0 8px}
+p{margin:0 0 10px}.muted{color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:block;width:100%;border:0;border-radius:10px;background:var(--accent);color:var(--on);font-weight:700;padding:12px}
+.btn.alt{background:var(--soft);color:var(--fg)}
+.btn+.btn{margin-top:8px}
+.stories{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px}
+.story{flex:none;width:68px;background:none;border:0;padding:0;font-size:12px}
+.story b{display:flex;align-items:center;justify-content:center;width:62px;height:62px;margin:0 auto 4px;border-radius:50%;font-size:27px;border:3px solid var(--accent);border-right-color:var(--gold);background:var(--card)}
+.story.seen b{border-color:var(--line)}
+.row{display:flex;align-items:center;gap:12px}.row>div:not(.ava){flex:1;min-width:0}
+.ava{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.meter{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;background:var(--accent)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.opt:disabled{cursor:default;color:var(--fg)}
+.opt.ok{border-color:var(--good)}.opt.no{border-color:var(--bad)}
+.check{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:none}
+select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px}.stats b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--card)}
+nav button{background:none;border:0;padding:8px 0 10px;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button[aria-current="page"]{color:var(--accent);font-weight:700}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.follow{flex:none;border:0;border-radius:8px;background:var(--accent);color:var(--on);font-weight:700;padding:7px 14px}
+.follow[aria-pressed="true"]{background:var(--soft);color:var(--fg)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 14px}
+.step summary{cursor:pointer;padding:12px 0;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+.step summary::-webkit-details-marker{display:none}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:13px}
+.step.done .num{background:var(--accent);color:var(--on)}
+.ex{background:var(--soft);border-radius:10px;padding:8px 12px}
+input[type=text]{width:100%;font:inherit;color:inherit;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);margin-bottom:10px}
+.share{border:2px solid var(--accent);border-radius:14px;padding:14px;text-align:center;margin-bottom:10px;overflow-wrap:anywhere;white-space:pre-line}
+.icon{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--soft);display:flex;align-items:center;justify-content:center;padding:0}
+.icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon[aria-pressed="true"]{background:var(--accent);color:var(--on)}
+.bar .logo{flex:1;min-width:0}.pill{font-size:13px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.set>span{flex:1;min-width:0}.set select{width:auto;margin:0;padding:7px}
+.sw{width:22px;height:22px;accent-color:var(--accent);flex:none}
+#splash{position:fixed;inset:0;z-index:20;background:#0f766e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+#splash b{font-size:34px}
+</style>
+
+<div id="splash"><b>For Creators</b><span>Creator banne ka saaf rasta</span></div>
+<div id="app">
+  <header class="bar"><div class="logo">For <i>Creators</i></div><div class="pill" id="fans">0 followers</div>
+  <button type="button" class="icon" id="speak" aria-label="Screen sunao" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button>
+  <button type="button" class="icon" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button></header>
+  <main id="screen"></main>
+  <nav aria-label="Menu">
+    <button type="button" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</button>
+    <button type="button" data-tab="learn"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>Seekho</button>
+    <button type="button" data-tab="play"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="6"/><path d="m10 8 6 4-6 4z"/></svg>Khelo</button>
+    <button type="button" data-tab="tools"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11z"/></svg>Tools</button>
+    <button type="button" data-tab="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-8 16-8 16 0"/></svg>Profile</button>
+  </nav>
+</div>
+
+<script>
+/* Each question: [situation, right answer, wrong, wrong, why] */
+const LEVELS=[
+ {name:'Shuruaat',icon:'🌱',q:[
+  ['Naya account banaya. Kis topic par video banaoge?','Ek topic jo pasand hai aur jiske baare mein kuch pata hai','Roz alag topic, jo bhi man aaye','Jo sabse viral ho, chahe samajh na aaye','Ek topic se log jaante hain ki aapko follow kyun karein.'],
+  ['Profile bio mein kya likhoge?','Aap kya dikhate ho aur kiske liye','Bahut saare emoji aur shayari','Kuch nahi, khaali chhod do','Naya dekhne wala 2 second mein samajh jaye ki yahan kya milega.'],
+  ['Pehli video perfect nahi ban rahi. Kya karoge?','Simple video daalo aur agli mein sudhaaro','Mehenga camera aane tak ruko','Kisi aur ki video apne naam se daalo','Seekhna video daalne se hota hai. Chori ki video account band karwa sakti hai.'],
+  ['Kitni video daaloge?','Hafte mein 3, pakke din par','Ek din mein 15, phir mahina gayab','Jab man ho tab','Jitna lambe samay tak nibha sako, wahi sahi schedule hai.'],
+  ['10 din ho gaye, views bahut kam hain.','Dekho log video kahan chhodte hain aur wahan sudhaaro','Account delete karke naya banao','Followers khareed lo','Shuruaat mein kam views aam baat hai. Aankde batate hain kya badalna hai.']]},
+ {name:'Video banana',icon:'🎬',q:[
+  ['Video ki pehli line kya hogi?','"Phone ki ye setting aapki battery kha rahi hai"','"Hello doston, kaise ho aap sab, aaj main..."','10 second ka lamba intro logo','Pehle 3 second mein wajah do ki log ruken.'],
+  ['Awaaz mein bahut shor aa raha hai.','Shaant jagah par mic paas rakhkar dobara record karo','Upar se tez gaana laga do','Aise hi daal do','Log halki video seh lete hain, kharab awaaz nahi.'],
+  ['Video mein roshni kam hai.','Khidki ki taraf muh karke record karo','Khidki ko peeth ke peeche rakho','Bahut saare filter laga do','Saamne se aati roshni chehra saaf dikhati hai.'],
+  ['Video 90 second ki hai, baat 30 second ki.','Kaat kar 30 second ki karo','Speed dheemi karke lambi karo','Wahi baat teen baar bolo','Har bekaar second par log chale jaate hain.'],
+  ['Peeche kaunsa gaana lagaoge?','App ki music library ya free licence wala','Kisi bhi film ka gaana file se','Kisi aur creator ka gaana bina pooche','Copyright music se video mute ya hat sakti hai.']]},
+ {name:'Growth',icon:'📈',q:[
+  ['Ek trend chal raha hai. Kya karoge?','Trend ko apne topic aur andaaz se jodo','Hoobahoo copy kar do','Har trend pakdo, topic bhool jao','Trend rasta deta hai, pehchaan aapka andaaz deta hai.'],
+  ['Kisi ne comment mein sawaal pucha.','Jawab do, ya us par video banao','Ignore karo','"Pehle follow karo" likho','Jawab milne par log wapas aate hain, aur naya idea bhi milta hai.'],
+  ['Title aur cover kaisa rakhoge?','Saaf, aur wahi jo video mein hai','Jhootha, taaki click mile','Itna lamba ki padha na jaye','Dhokha mehsoos hua to log dobara nahi aate.'],
+  ['Ek video achchi chal gayi. Ab?','Usi topic par agla part banao','Turant topic badal do','Wahi video 10 baar daalo','Jo logon ko pasand aaya, use aage badhao.'],
+  ['Followers tezi se badhane hain.','Kisi milte-julte creator ke saath video banao','Paise dekar fake followers lo','Har jagah "follow me" spam karo','Fake followers video nahi dekhte aur account ko nuksaan karte hain.']]},
+ {name:'Paisa aur safety',icon:'🛡️',q:[
+  ['"Brand deal ke liye pehle ₹2000 bhejo." Ye kya hai?','Dhokha ho sakta hai, paise mat bhejo','Turant bhej do, mauka jayega','OTP bhi de do, jaldi hoga','Paise ya OTP maangne wale offer se door raho.'],
+  ['Brand ne paise dekar video banwaya.','Video mein saaf batao ki ye paid promotion hai','Chhupao, apni raay batao','Sirf caption ke ant mein chhota sa ishaara','India mein paid promotion saaf batana zaroori hai.'],
+  ['Kisi anjaan insaan ki video banani hai.','Pehle permission lo','Chupke se bana lo','Daal do, shikayat aaye to hata dena','Kisi ki privacy ka khayal rakhna zaroori hai.'],
+  ['Koi gandi comments kar raha hai.','Block aur report karo, ladai mat karo','Use gaali do','Uske khilaaf video banao','Ladai se uski baat aur failti hai.'],
+  ['"Verify karne ke liye is link par password daalo."','Link mat kholo, app ki settings se hi check karo','Password daal do','Dost ko bhi link bhej do','Aisa link account churane ke liye hota hai.']]}
+];
+const TIPS=[
+ ['🪝','Hook','Video ki pehli line mein sawaal, fayda ya chaunkane wali baat rakho.'],
+ ['🎙️','Awaaz','Mic muh ke paas rakho aur pankha band karke record karo.'],
+ ['💡','Roshni','Din mein khidki ke saamne shoot karo.'],
+ ['🗓️','Niyam','Ek din mein 3 video banao, hafte bhar mein daalo.'],
+ ['💬','Comments','Pehle ghante ke comments ka jawab do.']];
+const TOPICS={Comedy:'comedy',Cooking:'khana banane',Padhai:'padhai',Gaming:'gaming',Tech:'mobile aur tech',Gaon:'gaon ki zindagi',Business:'chhote business'};
+const IDEAS=[
+ t=>[`${t} mein nayi shuruaat karne walon ki 3 galtiyan`,'Hook: "Teesri galti lagbhag sab karte hain."'],
+ t=>[`${t}: pehle aur baad mein`,'Hook: "Pehle ye haal tha, ab dekho."'],
+ t=>[`${t} ka ek aasaan tareeka, 30 second mein`,'Hook: "Ye pata hota to mera kaafi time bachta."'],
+ t=>[`Maine 7 din ${t} ka challenge liya`,'Hook: "Din 4 par main haar maanne wala tha."'],
+ t=>[`${t} ke baare mein ek galat-fehmi`,'Hook: "Jo aap sunte aaye ho, wo poora sach nahi."'],
+ t=>[`Aapke sawaal: ${t}`,'Hook: "Ye sawaal sabse zyada aaya."']];
+const CHECKS=['Pehle 3 second mein hook hai','Video ek hi baat par hai','Awaaz saaf hai','Chehra ya cheez saaf dikh rahi hai','Bekaar hisse kaat diye','Screen par bade akshar mein text hai','Music aur clips use karne ka haq hai','Ant mein ek sawaal ya kaam bataya'];
+const PLAN=['Idea socho aur hook likho','Video record karo','Edit karke post karo','Comments ka jawab do','Doosri video banao','Teesri video post karo','Aankde dekho, agla plan banao'];
+
+/* [title, how, example] */
+const STEPS=[
+ ['Apna topic chuno','Likho ki aapko kya pasand hai aur kya aata hai. Jo dono mein ho, wahi topic. 13 saal se kam umar ho to bade ke saath hi shuru karo.','Khana banana aata hai aur pasand hai → "Gaon ki aasaan recipe"'],
+ ['Naam aur username rakho','Chhota, bolne mein aasaan aur topic se juda. Lambe number mat lagao.','"Rasoi with Pooja"'],
+ ['Account aur profile banao','Saaf photo lagao. Bio mein likho ki kya dikhaoge aur kiske liye. Password majboot rakho aur two-step verification chalu karo.','"Roz ki aasaan recipe, hostel walon ke liye"'],
+ ['10 video idea likho','Log aapse kya poochte hain? Aapko shuru mein kya mushkil lagi? Har jawab ek video hai.','"Bina oven ke cake kaise banayein"'],
+ ['Chhoti script banao','Teen hisse: hook, asli baat, ant mein ek sawaal.','"Cake ke liye oven nahi? → tareeka → Agli recipe kaunsi?"'],
+ ['Phone se record karo','Lens saaf karo, phone seedha khada rakho, roshni saamne se, mic ke paas bolo.','Khidki ke saamne, pankha band'],
+ ['Edit karo','Shuru aur ant ke khaali hisse kaato. Bade akshar mein text jodo.','60 second se 30 second'],
+ ['Post karo','Saaf title, wahi jo video mein hai. 3 se 5 jude hue hashtag kaafi hain.','"Bina oven ka cake | 3 cheezein"'],
+ ['Logon se judo','Comments ka jawab do aur apne topic ke creators ke video dekh kar sachchi baat likho.','"Aapka masala wala tip kaam aaya"'],
+ ['Seekho aur sudhaaro','Har hafte dekho kaunsa video poora dekha gaya. Waisa aur banao.','Hafte mein ek baar, 15 minute']];
+const DOST=[['😂','Raju Comedy','Bhai maine follow kar diya, tu bhi kar!'],['🍳','Pooja Rasoi','Aaj aaloo tikki ki recipe daali hai.'],['📱','Tech Aman','Follow for follow? Jaldi karo!']];
+const fresh=()=>({score:[0,0,0,0],best:[0,0,0,0],plan:[],seen:[],checks:[],learn:[],follow:[],me:{name:'',handle:''},priv:false,theme:'system',big:false,rate:'1'});
+let S=fresh();
+try{Object.assign(S,JSON.parse(localStorage.getItem('cb-v1')))}catch(e){}
+const save=()=>{try{localStorage.setItem('cb-v1',JSON.stringify(S))}catch(e){}};
+
+const $=s=>document.querySelector(s),screen=$('#screen');
+const followers=()=>S.score.reduce((a,b)=>a+b,0);
+const right=()=>S.best.reduce((a,b)=>a+b,0);
+const creatorScore=()=>Math.round(right()*5);
+const unlocked=i=>i===0||S.best[i-1]>=3;
+const badge=()=>creatorScore()>=90?'Pro Creator 🏆':creatorScore()>=60?'Ubharta Creator ⭐':creatorScore()>0?'Seekhne wala 🌱':'Naya Creator';
+function header(n){$('#fans').textContent=(n??followers()).toLocaleString('en-IN')+' followers'}
+function el(html){hush();screen.innerHTML=html;screen.scrollTop=0}
+function hush(){try{speechSynthesis.cancel()}catch(e){}$('#speak').setAttribute('aria-pressed','false')}
+function speak(){
+ const b=$('#speak');
+ if(b.getAttribute('aria-pressed')==='true')return hush();
+ if(!('speechSynthesis' in window)){alertLine('Is phone ya browser mein sunne ki suvidha nahi hai.');return}
+ const lines=screen.innerText.replace(/[\p{Extended_Pictographic}\uFE0F]/gu,'').split('\n').map(x=>x.trim()).filter(Boolean);
+ if(!lines.length)return;
+ speechSynthesis.cancel();b.setAttribute('aria-pressed','true');
+ lines.forEach((line,i)=>{const u=new SpeechSynthesisUtterance(line);u.lang='hi-IN';u.rate=Number(S.rate);
+  if(i===lines.length-1)u.onend=()=>b.setAttribute('aria-pressed','false');
+  u.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted'){b.setAttribute('aria-pressed','false');alertLine('Awaaz nahi chal payi. Phone ki text-to-speech setting check karo.')}};
+  speechSynthesis.speak(u)});
+}
+function alertLine(t){const d=document.createElement('div');d.className='card';d.textContent=t;screen.prepend(d);screen.scrollTop=0}
+const hostTheme=document.documentElement.getAttribute('data-theme');
+function applyLook(){
+ const t=S.theme==='system'?hostTheme:S.theme,r=document.documentElement;
+ t?r.setAttribute('data-theme',t):r.removeAttribute('data-theme');
+ screen.style.zoom=S.big?1.15:1;
+}
+function on(sel,fn){screen.querySelectorAll(sel).forEach((b,i)=>b.addEventListener('click',()=>fn(b,i)))}
+
+const pages={
+ home(){
+  const next=LEVELS.findIndex((l,i)=>unlocked(i)&&S.best[i]<l.q.length);
+  el(`<div class="stories">${TIPS.map((t,i)=>`<button type="button" class="story ${S.seen.includes(i)?'seen':''}"><b>${t[0]}</b>${t[1]}</button>`).join('')}</div>
+  <div class="card" id="tip" hidden></div>
+  <div class="card"><h2>${next<0?'Saare level poore!':'Aaj ka challenge'}</h2>
+   <p>${next<0?'Aapne har sawaal sahi kiya. Ab asli video banao.':`Level ${next+1}: ${LEVELS[next].name}. 5 faisle, dekho kitne followers milte hain.`}</p>
+   <button type="button" class="btn" id="go">${next<0?'Video plan dekho':'Abhi khelo'}</button></div>
+  <div class="card row"><div class="ava">${creatorScore()}</div><div><b>${badge()}</b><div class="muted">Creator Score 100 mein se</div><div class="meter"><i style="width:${creatorScore()}%"></i></div></div></div>
+  <h3>Creator dost <span class="muted">(practice, asli log nahi)</span></h3>
+  <div class="card">${DOST.map((d,i)=>`<div class="row" style="margin-bottom:12px"><span class="ava">${d[0]}</span><div><b>${d[1]}</b><div class="muted">${d[2]}</div></div><button type="button" class="follow" aria-pressed="${S.follow.includes(i)}">${S.follow.includes(i)?'Following':'Follow'}</button></div>`).join('')}<div class="muted" id="lesson">Aap ${S.follow.length} dost ko follow kar rahe ho.</div></div>`);
+  on('.follow',(b,i)=>{const was=S.follow.includes(i);S.follow=was?S.follow.filter(x=>x!==i):[...S.follow,i];save();b.setAttribute('aria-pressed',!was);b.textContent=was?'Follow':'Following';
+   $('#lesson').textContent=was?'Unfollow kar diya.':'Follow kiya! Yaad rakho: "tu mujhe, main tujhe" se ginti badhti hai, views nahi. Jiska content pasand ho use follow karo.'});
+  on('.story',(b,i)=>{const t=$('#tip');t.hidden=false;t.innerHTML=`<b>${TIPS[i][0]} ${TIPS[i][1]}</b><p>${TIPS[i][2]}</p>`;b.classList.add('seen');if(!S.seen.includes(i)){S.seen.push(i);save()}});
+  on('#go',()=>show(next<0?'tools':'play',next));
+ },
+ learn(){
+  const open=STEPS.findIndex((s,i)=>!S.learn.includes(i));
+  el(`<h2>Zero se creator: 10 step</h2><p class="muted" id="prog"></p><div class="meter" style="margin-bottom:14px"><i id="bar"></i></div>${STEPS.map((s,i)=>`<details class="step ${S.learn.includes(i)?'done':''}" ${i===open?'open':''}><summary><span class="num">${i+1}</span>${s[0]}</summary><p>${s[1]}</p><p class="ex"><b>Example:</b> ${s[2]}</p><label class="check" style="border:0;padding-bottom:14px"><input type="checkbox" id="s${i}" ${S.learn.includes(i)?'checked':''}><span>Ye step ho gaya</span></label></details>`).join('')}`);
+  const prog=()=>{$('#prog').textContent=`${S.learn.length}/10 step poore`;$('#bar').style.width=S.learn.length*10+'%'};
+  prog();
+  STEPS.forEach((s,i)=>$('#s'+i).addEventListener('change',e=>{S.learn=S.learn.filter(x=>x!==i);if(e.target.checked)S.learn.push(i);e.target.closest('details').classList.toggle('done',e.target.checked);save();prog()}));
+ },
+ play(start){
+  if(start>=0)return quiz(start);
+  el(`<h2>Level chuno</h2>${LEVELS.map((l,i)=>`<button type="button" class="opt lvl" ${unlocked(i)?'':'disabled'}><span class="row"><span class="ava">${unlocked(i)?l.icon:'🔒'}</span><span style="flex:1"><b>Level ${i+1}: ${l.name}</b><br><span class="muted">${unlocked(i)?`Best: ${S.best[i]}/5`:'Pichhle level mein 3 sahi karo'}</span></span></span></button>`).join('')}`);
+  on('.lvl',(b,i)=>quiz(i));
+ },
+ tools(){
+  el(`<h2>Video post karne se pehle</h2><div class="card">${CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" id="c${i}" ${S.checks.includes(i)?'checked':''}><span>${c}</span></label>`).join('')}<p id="verdict" style="margin-top:10px;font-weight:700"></p><button type="button" class="btn alt" id="clear">Nayi video ke liye saaf karo</button></div>
+  <h3>Video idea generator</h3><div class="card"><select id="topic" aria-label="Topic">${Object.keys(TOPICS).map(k=>`<option>${k}</option>`).join('')}</select><button type="button" class="btn" id="idea">3 idea do</button><div id="ideas"></div></div>
+  <h3>7 din ka plan</h3><div class="card">${PLAN.map((p,i)=>`<label class="check"><input type="checkbox" class="plan" id="p${i}" ${S.plan.includes(i)?'checked':''}><span><b>Din ${i+1}:</b> ${p}</span></label>`).join('')}</div>`);
+  const verdict=()=>{const n=S.checks.length;$('#verdict').textContent=`${n}/8 · `+(n===8?'Ab post karo!':n>=6?'Lagbhag taiyaar.':'Abhi thoda aur kaam karo.')};
+  verdict();
+  CHECKS.forEach((c,i)=>$('#c'+i).addEventListener('change',e=>{S.checks=S.checks.filter(x=>x!==i);if(e.target.checked)S.checks.push(i);save();verdict()}));
+  PLAN.forEach((p,i)=>$('#p'+i).addEventListener('change',e=>{S.plan=S.plan.filter(x=>x!==i);if(e.target.checked)S.plan.push(i);save()}));
+  on('#clear',()=>{S.checks=[];save();CHECKS.forEach((c,i)=>$('#c'+i).checked=false);verdict()});
+  on('#idea',()=>{const t=TOPICS[$('#topic').value];$('#ideas').innerHTML=[...IDEAS].sort(()=>Math.random()-.5).slice(0,3).map(f=>{const [a,b]=f(t);return`<p style="margin:12px 0 0"><b>${a[0].toUpperCase()+a.slice(1)}</b><br><span class="muted">${b}</span></p>`}).join('')});
+ },
+ settings(){
+  el(`<h2>Settings</h2><h3>Account</h3><div class="card">
+   <label class="set"><span><b>Private account</b><br><span class="muted">On karne par share mein naam aur username nahi jata</span></span><input type="checkbox" class="sw" id="priv" ${S.priv?'checked':''}></label>
+   <button type="button" class="btn alt" id="edit" style="margin-top:10px">Naam aur username badlo</button>
+   <p class="muted" style="margin:8px 0 0">Ye account sirf isi phone par hai. Online login abhi nahi hai.</p></div>
+  <h3>Dikhawat aur awaaz</h3><div class="card">
+   <label class="set"><span>Theme</span><select id="theme"><option value="system">Phone jaisa</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+   <label class="set"><span>Bade akshar</span><input type="checkbox" class="sw" id="big" ${S.big?'checked':''}></label>
+   <label class="set"><span>Sunne ki speed</span><select id="rate"><option value="0.8">Dheere</option><option value="1">Normal</option><option value="1.25">Tez</option></select></label></div>
+  <h3>Madad aur jaankari</h3><div class="card muted"><p><b>Speaker button:</b> khuli screen padh kar sunata hai. Dobara dabane par ruk jata hai.</p><p><b>Privacy:</b> Score aur naam sirf isi phone mein save hote hain. Share tabhi hota hai jab aap button dabate ho.</p><p style="margin:0"><b>For Creators</b> version 1.0. Followers sirf game ke hain, asli nahi.</p></div>
+  <button type="button" class="btn alt" id="reset">Sara data mitao</button>`);
+  $('#theme').value=S.theme;$('#rate').value=S.rate;
+  for(const [id,key] of [['#priv','priv'],['#big','big'],['#theme','theme'],['#rate','rate']])
+   $(id).addEventListener('change',e=>{S[key]=e.target.type==='checkbox'?e.target.checked:e.target.value;save();applyLook()});
+  on('#edit',()=>{show('me');$('#myname').focus()});
+  let sure=false;
+  on('#reset',b=>{if(!sure){sure=true;b.textContent='Pakka? Dobara dabao';return}S=fresh();save();applyLook();header();pages.settings()});
+ },
+ me(){
+  el(`<div class="card"><div class="row"><div class="ava">🙂</div><div><b id="who"></b><div class="muted">${S.priv?'🔒 Private':'🌍 Public'} · ${badge()}</div></div></div><div class="stats" style="margin-top:14px"><div><b>${followers().toLocaleString('en-IN')}</b><span class="muted">followers (game)</span></div><div><b>${right()}/20</b><span class="muted">sahi faisle</span></div><div><b>${creatorScore()}</b><span class="muted">score</span></div></div></div>
+  <h3>Mera creator card</h3><div class="card"><input type="text" id="myname" maxlength="30" placeholder="Aapka channel naam" aria-label="Channel naam"><input type="text" id="myhandle" maxlength="30" placeholder="Username, jaise @rasoi_pooja" aria-label="Username"><div class="share" id="preview"></div>${S.priv?'<p class="muted">Private mode on hai: naam aur username share nahi honge.</p>':''}<button type="button" class="btn" id="sendme">Doston ko bhejo</button><p class="muted" id="sent" style="margin:8px 0 0"></p></div>
+  <h3>Badges</h3><div class="card">${LEVELS.map((l,i)=>`<p>${S.best[i]===5?l.icon:'🔒'} <b>${l.name} Master</b> <span class="muted">${S.best[i]===5?'mil gaya':'5/5 karo'}</span></p>`).join('')}</div>
+  <button type="button" class="btn" id="share">Score share karo</button><p class="muted" id="shared" style="margin-top:8px"></p>
+`);
+  on('#share',()=>send(`For Creators mein mera score ${creatorScore()}/100 (${badge()}). Tum kitna laoge?`,'#shared'));
+  const msg=()=>S.priv?'Maine naya channel shuru kiya hai. Jaldi batata hoon!':`Maine naya channel shuru kiya hai: ${S.me.name||'(channel naam)'}\n${S.me.handle||'@username'}\nPasand aaye to follow karna 🙏`;
+  const paint=()=>$('#preview').textContent=msg();
+  for(const [id,key] of [['#myname','name'],['#myhandle','handle']]){const f=$(id);f.value=S.me[key];f.addEventListener('input',()=>{S.me[key]=f.value;save();paint()})}
+  paint();$('#who').textContent=S.me.name||'Aap';
+  on('#sendme',()=>send(msg(),'#sent'));
+ }
+};
+
+async function send(text,note){
+ try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text);$(note).textContent='Copy ho gaya. WhatsApp par paste karo.'}catch(e){$(note).textContent=text}
+}
+
+function quiz(L){
+ const lv=LEVELS[L],base=followers()-S.score[L];let n=0,fans=0,ok=0;
+ function ask(){
+  const [q,a,b,c,why]=lv.q[n];
+  const opts=[a,b,c].sort(()=>Math.random()-.5);
+  header(base+fans);
+  el(`<div class="muted">${lv.icon} Level ${L+1} · Sawaal ${n+1}/5</div><div class="meter"><i style="width:${n*20}%"></i></div><h2>${q}</h2>${opts.map(o=>`<button type="button" class="opt ans">${o}</button>`).join('')}<div id="fb" class="card" hidden></div>`);
+  on('.ans',(btn,i)=>{
+   const good=opts[i]===a,delta=(good?100:-40)*(L+1),before=fans;
+   fans=Math.max(0,fans+delta);if(good)ok++;
+   screen.querySelectorAll('.ans').forEach((x,j)=>{x.disabled=true;if(opts[j]===a){x.classList.add('ok');x.prepend('✅ ')}else if(j===i){x.classList.add('no');x.prepend('❌ ')}});
+   header(base+fans);
+   const f=$('#fb');f.hidden=false;
+   f.innerHTML=`<b style="color:var(--${good?'good':'bad'})">${good?'Sahi faisla!':'Galti ho gayi.'} ${fans-before>=0?'+':''}${fans-before} followers</b><p>${why}</p><button type="button" class="btn" id="nx">${n<4?'Aage':'Result dekho'}</button>`;
+   $('#nx').addEventListener('click',()=>{n++;n<5?ask():done()});
+   $('#nx').scrollIntoView({block:'nearest'});
+  });
+ }
+ function done(){
+  S.best[L]=Math.max(S.best[L],ok);S.score[L]=Math.max(S.score[L],fans);save();header();
+  const more=L<3&&unlocked(L+1);
+  el(`<div class="card" style="text-align:center"><div style="font-size:54px">${ok===5?'🏆':ok>=3?'🎉':'💪'}</div><h2>${ok}/5 sahi</h2><p>Is round mein ${fans.toLocaleString('en-IN')} followers.</p><p class="muted">${ok>=3?(L<3?'Agla level khul gaya.':'Aakhri level paar!'):'3 sahi karne par agla level khulega.'}</p></div>${more?'<button type="button" class="btn" id="nl">Agla level</button>':''}<button type="button" class="btn alt" id="again">Dobara khelo</button>`);
+  on('#nl',()=>quiz(L+1));on('#again',()=>quiz(L));
+ }
+ ask();
+}
+
+function show(tab,arg){
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ header();pages[tab](arg);
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+$('#speak').addEventListener('click',speak);
+$('#gear').addEventListener('click',()=>show('settings'));
+applyLook();hush();show('home');
+setTimeout(()=>$('#splash').hidden=true,900);
+</script>
+
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
